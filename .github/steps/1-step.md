@@ -1,95 +1,96 @@
-## Step 1: Meet the agent team
+## Step 1: エージェントチームを確認する
 
-Welcome to **Agent Orchestration: Build Your AI Dream Team**! :robot:
+**Agent Orchestration: Build Your AI Dream Team** へようこそ！ :robot:
 
-Mona's team needs a small **Project Pulse** dashboard. You will use GitHub Copilot CLI to coordinate a prebuilt team of custom agents that can plan, design, code, and validate the dashboard.
+Mona のチームには、小規模な **Project Pulse** ダッシュボードが必要です。GitHub Copilot CLI を使用して、ダッシュボードの計画、設計、コーディング、検証を行える組み込み済みのカスタムエージェントチームを連携させます。
 
-### What is the goal?
+### 目標は何ですか?
 
-The goal is not to write every file with one prompt. The goal is to practice orchestration:
+目標は、1つのプロンプトですべてのファイルを作成することではありません。連携の実践が目的です。
 
-- The **Orchestrator** coordinates the request.
-- The **Planner** creates implementation phases and file ownership.
-- The **Designer** guides the dashboard experience.
-- The **Coder** implements the static app files.
+- **Orchestrator** はリクエストを調整します。
+- **Planner** は実装フェーズとファイルの担当範囲を作成します。
+- **Designer** はダッシュボードのエクスペリエンスを指示します。
+- **Coder** は静的アプリのファイルを実装します。
 
-The custom agent definitions are already available in `.github/agents/`. Your first task is to inspect that team and document how you will use it.
+カスタムエージェントの定義はすでに `.github/agents/` で利用できます。まずはチームを確認し、その活用方法を文書化してください。
 
-### :keyboard: Activity: Open the Codespace and start Copilot CLI
+### :keyboard: アクティビティ: Codespace を開いて Copilot CLI を起動する
 
-1. Right-click the button below to open the **Create Codespace** page in a new tab.
+1. 次のボタンを右クリックし、新しいタブで **Create Codespace** ページを開きます。
 
    [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/{{full_repo_name}}?quickstart=1)
 
-2. Confirm the **Repository** field is your copy of the exercise, then select **Create Codespace**.
+2. **Repository** フィールドで演習のコピーを選択し、**Create Codespace** を選択します。
 
-   - ✅ Your copy: `/{{full_repo_name}}`
-   - ❌ Original: `/skills/agent-orchestration-build-your-ai-dream-team`
+   - ✅ あなたのコピー: `/{{full_repo_name}}`
+   - ❌ オリジナル: `/skills/agent-orchestration-build-your-ai-dream-team`
 
-3. Wait for the Codespace to finish loading.
+3. Codespace の読み込みが完了するまで待ちます。
 
-4. The Codespace opens a terminal in the editor area and starts GitHub Copilot CLI with broad exercise permissions.
+4. Codespace はエディター領域でターミナルを開き、演習用の広い権限で GitHub Copilot CLI を起動します。
 
 > [!NOTE]
-> If you are not already in the Copilot CLI interactive mode, run this command.
+> Copilot CLI のインタラクティブモードをまだ使用していない場合は、このコマンドを実行します。
 
    ```bash
    copilot --allow-all --enable-all-github-mcp-tools
    ```
 
-5. If prompted, use `/login` to authenticate.
+5. プロンプトが表示されたら、`/login` を使用して認証します。
 
 > [!NOTE]
-> Copy and paste should work in the Codespace terminal with standard browser shortcuts. You can also select text to copy it automatically, then right-click in the terminal to paste. If multiline input is awkward, run `/terminal-setup` inside Copilot CLI.
+> Codespace ターミナルでは、ブラウザー標準のショートカットでコピーと貼り付けを行えます。テキストを選択すると自動的にコピーされ、ターミナルを右クリックして貼り付けられます。複数行の入力が使いにくい場合は、Copilot CLI 内で `/terminal-setup` を実行します。
 
-### :keyboard: Activity: Inspect the custom agents
+### :keyboard: アクティビティ: カスタムエージェントを確認する
 
-1. Ask Copilot CLI to inspect the agent definitions:
-
-   > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
-   >
-   > ```prompt
-   > Inspect .github/agents/ and summarize the custom agent team I will use to build
-   > Mona's Project Pulse dashboard.
-   >
-   > Update the replace text in `docs/agent-team.md`.
-   > ```
-
-1. Update `docs/agent-team.md` with:
-
-   - Orchestrator, Planner, Coder, and Designer.
-   - The model assigned to each agent.
-   - The responsibility of each agent.
-   - The `.github/agents/` file for each agent.
-   - How the team will work together to build Project Pulse.
-
-1. Save the file.
-
-1. Ask Copilot CLI to stage, commit, and push your work. Copy and paste this prompt into the Copilot CLI interactive mode:
+1. Copilot CLI にエージェント定義の確認を依頼します。
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
    > ```prompt
-   > Stage docs/agent-team.md.
+   > .github/agents/ を確認し、
+   > Mona の Project Pulse ダッシュボード構築に使用する
+   > カスタムエージェントチームを要約してください。
    >
-   > Commit it with the message "Document the Project Pulse agent team".
-   >
-   > Push the commit.
+   > `docs/agent-team.md` 内の置換テキストを更新してください。
    > ```
 
-1. Mona will check your work and post the next lesson.
+1. `docs/agent-team.md` を次の内容で更新します。
 
-### For further reading
+   - Orchestrator、Planner、Coder、Designer。
+   - 各エージェントに割り当てられているモデル。
+   - 各エージェントの役割。
+   - 各エージェントの `.github/agents/` ファイル。
+   - チームが協力して Project Pulse を構築する方法。
 
-- Explore [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) for model selection and orchestration.
+1. ファイルを保存します。
+
+1. Copilot CLI に作業のステージング、コミット、プッシュを依頼します。Copy and paste this prompt into the Copilot CLI interactive mode:
+
+   > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
+   >
+   > ```prompt
+   > docs/agent-team.md をステージしてください。
+   >
+   > メッセージ「Document the Project Pulse agent team」でコミットしてください。
+   >
+   > コミットをプッシュしてください。
+   > ```
+
+1. Mona が作業を確認し、次のレッスンを投稿します。
+
+### その他の情報
+
+- モデルの選択と連携については、[GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) を参照してください。
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>問題が発生していますか? 🤷</summary><br/>
 
-- Make sure you updated `docs/agent-team.md`.
-- Make sure the file references `.github/agents/`.
-- Make sure the file includes all four agent names.
-- Make sure the file uses the updated models: Opus 5.5, GPT-5.5, and Gemini 3.7 Flash.
-- Make sure you pushed your commit.
+- `docs/agent-team.md` を更新したことを確認してください。
+- ファイルから `.github/agents/` を参照していることを確認してください。
+- ファイルに4つのエージェント名がすべて含まれていることを確認してください。
+- ファイルに更新後のモデル Opus 5.5、GPT-5.5、Gemini 3.7 Flash が使用されていることを確認してください。
+- コミットをプッシュしたことを確認してください。
 
 </details>

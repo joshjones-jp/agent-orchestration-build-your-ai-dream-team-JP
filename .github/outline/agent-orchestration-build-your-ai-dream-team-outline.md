@@ -1,208 +1,208 @@
-# Exercise Outline: Agent Orchestration: Build Your AI Dream Team
+# 演習のアウトライン: Agent Orchestration: Build Your AI Dream Team
 
-## Exercise overview
+## 演習の概要
 
-- **Title**: Agent Orchestration: Build Your AI Dream Team
-- **Repository name**: `agent-orchestration-build-your-ai-dream-team`
-- **Audience**: Developers who have basic GitHub and GitHub Copilot familiarity and want to learn how to coordinate specialist agents from the terminal.
-- **Experience level**: Intermediate
-- **Estimated duration**: Less than one hour
-- **Primary environment**: GitHub Codespaces
-- **Primary interface**: GitHub Copilot CLI in the integrated terminal
+- **タイトル**: Agent Orchestration: Build Your AI Dream Team
+- **リポジトリ名**: `agent-orchestration-build-your-ai-dream-team`
+- **対象**: GitHub と GitHub Copilot の基本的な知識があり、ターミナルから専門エージェントを連携させる方法を学びたい開発者。
+- **難易度**: 中級
+- **想定所要時間**: 1 時間未満
+- **主要環境**: GitHub Codespaces
+- **主要インターフェイス**: 統合ターミナルの GitHub Copilot CLI
 
-## Summary
+## 概要
 
-Learners use prebuilt custom agents in GitHub Copilot CLI to plan, design, build, validate, and hand off Mona's Project Pulse dashboard. The exercise focuses on using an Orchestrator to coordinate Planner, Designer, and Coder agents instead of having learners fill out agent definitions manually.
+受講者は、GitHub Copilot CLI に組み込み済みのカスタムエージェントを使用して、Mona の Project Pulse ダッシュボードを計画、設計、構築、検証、引き継ぎます。この演習では、受講者がエージェント定義を手動で作成するのではなく、Orchestrator を使用して Planner、Designer、Coder の各エージェントを連携させることに重点を置きます。
 
-## Learning objectives
+## 学習目標
 
-By the end of this exercise, learners will be able to:
+この演習を終了すると、受講者は次のことができるようになります。
 
-1. Explain the responsibility of an Orchestrator agent in a multi-agent workflow.
-1. Inspect prebuilt custom agent definitions in `.github/agents/`.
-1. Identify model assignments for the exercise agents:
+1. マルチエージェントワークフローにおける Orchestrator エージェントの役割を説明する。
+1. `.github/agents/` に組み込み済みのカスタムエージェント定義を確認する。
+1. 演習で使用するエージェントのモデル割り当てを特定する。
    - Orchestrator: Opus 5.5
    - Planner: Opus 5.5
    - Coder: GPT-5.5
    - Designer: Gemini 3.7 Flash
-1. Use GitHub Copilot CLI in a Codespace terminal as the primary interface.
-1. Ask the Orchestrator to involve the Planner before implementation.
-1. Separate design work from coding work.
-1. Build a small static dashboard with HTML, CSS, and JSON.
-1. Validate the dashboard and write a final Orchestrator handoff.
+1. Codespace ターミナルの GitHub Copilot CLI を主要インターフェイスとして使用する。
+1. 実装前に Planner を参加させるよう Orchestrator に依頼する。
+1. 設計作業とコーディング作業を分離する。
+1. HTML、CSS、JSON を使用して小規模な静的ダッシュボードを構築する。
+1. ダッシュボードを検証し、Orchestrator の最終引き継ぎ情報を作成する。
 
-## Prerequisites
+## 前提条件
 
-- A GitHub account.
-- Access to GitHub Codespaces.
-- Access to GitHub Copilot and GitHub Copilot CLI.
-- Basic familiarity with repositories, commits, and Markdown.
-- Comfort working in an integrated terminal.
+- GitHub アカウント。
+- GitHub Codespaces へのアクセス。
+- GitHub Copilot および GitHub Copilot CLI へのアクセス。
+- リポジトリ、コミット、Markdown の基本的な知識。
+- 統合ターミナルで作業できること。
 
-## What learners will build
+## 受講者が作成するもの
 
-Learners will use prebuilt agent definitions and create these outputs:
+受講者は組み込み済みのエージェント定義を使用し、次の成果物を作成します。
 
-- `docs/agent-team.md`: summary of the custom agent team and their model assignments.
-- `docs/project-pulse-plan.md`: Planner-informed implementation plan for Project Pulse.
-- `app/index.html`: Project Pulse dashboard page.
-- `app/styles.css`: dashboard styling.
-- `app/project-data.json`: dashboard data.
-- `.vscode/launch.json`: learner-created VS Code launch configuration for previewing the dashboard.
-- `docs/final-handoff.md`: final Orchestrator validation and handoff.
+- `docs/agent-team.md`: カスタムエージェントチームとモデル割り当ての概要。
+- `docs/project-pulse-plan.md`: Planner が作成する Project Pulse の実装計画。
+- `app/index.html`: Project Pulse ダッシュボードページ。
+- `app/styles.css`: ダッシュボードのスタイル。
+- `app/project-data.json`: ダッシュボードのデータ。
+- `.vscode/launch.json`: ダッシュボードをプレビューするために受講者が作成する VS Code の起動構成。
+- `docs/final-handoff.md`: Orchestrator による最終検証と引き継ぎ情報。
 
-## Codespaces and dev container setup
+## Codespaces と dev container のセットアップ
 
-The repository includes:
+リポジトリには次のファイルが含まれます。
 
 - `.devcontainer/devcontainer.json`
 - `.devcontainer/postCreate.sh`
 - `.devcontainer/postStart.sh`
 - `.vscode/tasks.json`
 
-The dev container should:
+dev container では、次のことを行います。
 
-- Install or verify GitHub Copilot CLI availability.
-- Verify GitHub CLI availability.
-- Open the terminal in the editor area after setup.
-- Start GitHub Copilot CLI with `copilot --allow-all --enable-all-github-mcp-tools`.
-- Configure terminal copy/paste ergonomics.
-- Avoid requiring learners to install local desktop tools outside Codespaces.
+- GitHub Copilot CLI が利用可能か確認またはインストールする。
+- GitHub CLI が利用可能か確認する。
+- セットアップ後、エディター領域でターミナルを開く。
+- `copilot --allow-all --enable-all-github-mcp-tools` を使用して GitHub Copilot CLI を起動する。
+- ターミナルのコピー/貼り付け操作を最適化する。
+- Codespaces 外のローカルデスクトップツールを受講者がインストールする必要をなくす。
 
-## Story
+## シナリオ
 
-Mona's team needs a lightweight **Project Pulse** dashboard that shows project names, owners, status, recent activity, priorities, and contributor-friendly summaries. The learner will use GitHub Copilot CLI and custom agents to orchestrate the work: Planner creates the plan, Designer guides the experience, Coder builds the static files, and Orchestrator validates and reports the final runnable dashboard.
+Mona のチームには、プロジェクト名、担当者、ステータス、最近のアクティビティ、優先度、貢献者向けの概要を表示する軽量な **Project Pulse** ダッシュボードが必要です。受講者は、GitHub Copilot CLI とカスタムエージェントを使用して作業を連携させます。Planner が計画を作成し、Designer がユーザーエクスペリエンスを指示し、Coder が静的ファイルを構築し、Orchestrator が最終的な実行可能なダッシュボードを検証して報告します。
 
-## Step 1: Meet the agent team
+## 手順 1: エージェントチームを確認する
 
-### Theory
+### 理論
 
-GitHub Copilot CLI can use custom agents stored in `.github/agents/`. In this exercise, those agents are already defined so the learner can focus on orchestration and use rather than authoring agent files.
+GitHub Copilot CLI は、`.github/agents/` に保存されたカスタムエージェントを使用できます。この演習ではエージェントがあらかじめ定義されているため、受講者はエージェントファイルの作成ではなく、連携と利用に集中できます。
 
-### Activity
+### アクティビティ
 
-1. Open the exercise in Codespaces.
-1. Use the terminal that opens in the editor area.
-1. Start GitHub Copilot CLI with `copilot --allow-all --enable-all-github-mcp-tools` if it is not already running.
-1. Ask Copilot CLI to inspect `.github/agents/`.
-1. Update `docs/agent-team.md` with each agent, model, responsibility, source file, and how the team will build Project Pulse.
-1. Ask Copilot CLI to stage, commit, and push the change from interactive mode.
+1. Codespaces で演習を開きます。
+1. エディター領域で開いたターミナルを使用します。
+1. GitHub Copilot CLI が起動していない場合は、`copilot --allow-all --enable-all-github-mcp-tools` を実行します。
+1. Copilot CLI に `.github/agents/` を確認するよう依頼します。
+1. 各エージェント、モデル、役割、ソースファイル、およびチームが Project Pulse を構築する方法を `docs/agent-team.md` に記載します。
+1. インタラクティブモードから、変更をステージング、コミット、プッシュするよう Copilot CLI に依頼します。
 
-### Action trigger
+### アクション トリガー
 
-- Event: `push`
-- Path filter: `docs/agent-team.md`
+- イベント: `push`
+- パスフィルター: `docs/agent-team.md`
 
-### Grading checks
+### 採点項目
 
-- `docs/agent-team.md` exists.
-- The file includes `Orchestrator`, `Planner`, `Coder`, and `Designer`.
-- The file includes `Opus 5.5`, `GPT-5.5`, and `Gemini 3.7 Flash`.
-- The file references `.github/agents/` and Project Pulse.
+- `docs/agent-team.md` が存在する。
+- ファイルに `Orchestrator`、`Planner`、`Coder`、`Designer` が含まれる。
+- ファイルに `Opus 5.5`、`GPT-5.5`、`Gemini 3.7 Flash` が含まれる。
+- ファイルから `.github/agents/` と Project Pulse を参照できる。
 
-## Step 2: Plan Project Pulse
+## 手順 2: Project Pulse を計画する
 
-### Theory
+### 理論
 
-The Orchestrator should ask the Planner for a practical plan before implementation. The plan should include file assignments, dependencies, design and coding ownership, and validation expectations.
+実装前に、Orchestrator が Planner に実用的な計画を依頼します。計画には、ファイルの割り当て、依存関係、設計とコーディングの担当範囲、検証の基準を含めます。
 
-### Activity
+### アクティビティ
 
-1. Read `.github/project-pulse-brief.md`.
-1. Use `/agent` to select the Orchestrator.
-1. Ask the Orchestrator: `Ask the Planner to create an implementation plan for the Project Pulse dashboard. Save the plan in docs/project-pulse-plan.md.`
-1. Create `docs/project-pulse-plan.md`.
-1. Ensure the plan references `app/index.html`, `app/styles.css`, `app/project-data.json`, `.vscode/launch.json`, Designer responsibilities, Coder responsibilities, dependencies, parallel work decisions, and validation.
-1. Ask Copilot CLI to stage, commit, and push the change from interactive mode.
+1. `.github/project-pulse-brief.md` を読みます。
+1. `/agent` を使用して Orchestrator を選択します。
+1. Orchestrator に、`Ask the Planner to create an implementation plan for the Project Pulse dashboard. Save the plan in docs/project-pulse-plan.md.` と依頼します。
+1. `docs/project-pulse-plan.md` を作成します。
+1. 計画から `app/index.html`、`app/styles.css`、`app/project-data.json`、`.vscode/launch.json`、Designer の責任、Coder の責任、依存関係、parallel work decisions、validation を参照できるようにします。
+1. インタラクティブモードから、変更をステージング、コミット、プッシュするよう Copilot CLI に依頼します。
 
-### Action trigger
+### アクション トリガー
 
-- Event: `push`
-- Path filter: `docs/project-pulse-plan.md`
+- イベント: `push`
+- パスフィルター: `docs/project-pulse-plan.md`
 
-### Grading checks
+### 採点項目
 
-- `docs/project-pulse-plan.md` exists.
-- The file includes Project Pulse, Designer, Coder, all three app files, `.vscode/launch.json`, dependencies, parallel work, and validation.
+- `docs/project-pulse-plan.md` が存在する。
+- ファイルに Project Pulse、Designer、Coder、3 つの app ファイル、`.vscode/launch.json`、dependencies、parallel work、validation が含まれる。
 
-## Step 3: Build Project Pulse
+## 手順 3: Project Pulse を構築する
 
-### Theory
+### 理論
 
-The Orchestrator coordinates the build by assigning experience decisions to Designer and implementation to Coder. The learner produces a small static app rather than only documenting the plan.
+Orchestrator は、ユーザーエクスペリエンスに関する判断を Designer に、実装を Coder に割り当てることで構築を調整します。受講者は計画を文書化するだけでなく、小規模な静的アプリを作成します。
 
-### Activity
+### アクティビティ
 
-1. Use `/agent` to select the Orchestrator.
-1. Ask the Orchestrator to delegate design and coding work based on `docs/project-pulse-plan.md`.
-1. Create `app/index.html`, `app/styles.css`, `app/project-data.json`, and `.vscode/launch.json`.
-1. Ensure the dashboard title, polished project-card UI, JSON data, and launch preview are connected.
-1. Configure `.vscode/launch.json` to serve from `app/` and open `index.html` instead of a directory listing.
-1. Run **Run Project Pulse Dashboard** from `.vscode/launch.json`.
-1. Ask Copilot CLI to stage, commit, and push the change from interactive mode.
+1. `/agent` を使用して Orchestrator を選択します。
+1. `docs/project-pulse-plan.md` に基づいて設計とコーディング作業を委任するよう Orchestrator に依頼します。
+1. `app/index.html`、`app/styles.css`、`app/project-data.json`、`.vscode/launch.json` を作成します。
+1. ダッシュボードのタイトル、洗練されたプロジェクトカード UI、JSON データ、起動プレビューが連携していることを確認します。
+1. ディレクトリ一覧ではなく、`app/` を配信元として `index.html` を開くよう `.vscode/launch.json` を構成します。
+1. `.vscode/launch.json`から **Run Project Pulse Dashboard** を実行します。
+1. インタラクティブモードから、変更をステージング、コミット、プッシュするよう Copilot CLI に依頼します。
 
-### Action trigger
+### アクション トリガー
 
-- Event: `push`
-- Path filters: `app/**` and `.vscode/launch.json`
+- イベント: `push`
+- パスフィルター: `app/**` と `.vscode/launch.json`
 
-### Grading checks
+### 採点項目
 
-- `app/index.html`, `app/styles.css`, and `app/project-data.json` exist.
-- `app/index.html` includes Project Pulse and references `styles.css` and `project-data.json`.
-- `app/index.html` renders project cards with status, recent activity, and priority.
-- `app/styles.css` includes `.dashboard`, `.project-card`, `border-radius`, and `box-shadow`.
-- `app/project-data.json` parses as JSON and includes `projects`, `owner`, `status`, `recentActivity`, and `priority`.
-- `.vscode/launch.json` exists and includes **Run Project Pulse Dashboard** and `index.html`.
+- `app/index.html`、`app/styles.css`、`app/project-data.json` が存在する。
+- `app/index.html` に Project Pulse が含まれ、`styles.css` と `project-data.json` を参照している。
+- `app/index.html` にステータス、recent activity、priority を含むプロジェクトカードが表示される。
+- `app/styles.css` に `.dashboard`、`.project-card`、`border-radius`、`box-shadow` が含まれる。
+- `app/project-data.json` が JSON として解析でき、`projects`、`owner`、`status`、`recentActivity`、`priority` が含まれる。
+- `.vscode/launch.json` が存在し、**Run Project Pulse Dashboard** と `index.html` が含まれる。
 
-## Step 4: Validate and hand off
+## 手順 4: 検証して引き継ぐ
 
-### Theory
+### 理論
 
-The Orchestrator closes the loop by validating the final app and summarizing what each specialist contributed.
+Orchestrator は、最終アプリを検証し、各専門エージェントが提供した成果をまとめることで作業を完了します。
 
-### Activity
+### アクティビティ
 
-1. Use `/agent` to select the Orchestrator.
-1. Ask the Orchestrator to review `docs/agent-team.md`, `docs/project-pulse-plan.md`, the `app/` files, and `.vscode/launch.json`.
-1. Create `docs/final-handoff.md`.
-1. Include the participating agents, final result, app files, launch configuration, validation notes, and next steps or limitations.
-1. Ask Copilot CLI to stage, commit, and push the change from interactive mode.
+1. `/agent` を使用して Orchestrator を選択します。
+1. `docs/agent-team.md`、`docs/project-pulse-plan.md`、`app/` 内のファイル、`.vscode/launch.json` を確認するよう Orchestrator に依頼します。
+1. `docs/final-handoff.md` を作成します。
+1. 参加エージェント、最終結果、app ファイル、起動構成、検証メモ、次の手順または制限事項を含めます。
+1. インタラクティブモードから、変更をステージング、コミット、プッシュするよう Copilot CLI に依頼します。
 
-### Action trigger
+### アクション トリガー
 
-- Event: `push`
-- Path filter: `docs/final-handoff.md`
+- イベント: `push`
+- パスフィルター: `docs/final-handoff.md`
 
-### Grading checks
+### 採点項目
 
-- `docs/final-handoff.md` exists.
-- The file includes Project Pulse, all four agent names, all three app files, validation, and final result or handoff language.
-- The file references `.vscode/launch.json` and **Run Project Pulse Dashboard**.
+- `docs/final-handoff.md` が存在する。
+- ファイルに Project Pulse、4 つのエージェント名、3 つの app ファイル、validation、final result または handoff の内容が含まれる。
+- ファイルから `.vscode/launch.json` と **Run Project Pulse Dashboard** を参照できる。
 
-## Review content
+## レビュー内容
 
-The review step should recap that learners:
+レビュー手順では、受講者が次を行ったことを振り返ります。
 
-- Used GitHub Copilot CLI in Codespaces.
-- Inspected prebuilt custom agents.
-- Used an Orchestrator to involve Planner, Designer, and Coder.
-- Created an implementation plan.
-- Built and previewed a small static dashboard.
-- Validated the result and wrote a final handoff.
+- Codespaces で GitHub Copilot CLI を使用した。
+- 組み込み済みのカスタムエージェントを確認した。
+- Orchestrator を使用して Planner、Designer、Coder を参加させた。
+- 実装計画を作成した。
+- 小規模な静的ダッシュボードを構築してプレビューした。
+- 結果を検証し、最終引き継ぎ情報を作成した。
 
-## References
+## 参考資料
 
-- GitHub Copilot CLI documentation: https://docs.github.com/copilot/concepts/agents/about-copilot-cli
-- GitHub Copilot CLI help topics: `/agent`, `/model`, `/tasks`, `/fleet`, `/terminal-setup`, `/init`, `/skills`, and `/mcp`.
-- Source multi-agent gist: https://gist.github.com/burkeholland/0e68481f96e94bbb98134fa6efd00436#file-three-agent-md
-- GitHub Codespaces dev containers: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/introduction-to-dev-containers
-- Dev Container JSON reference: https://containers.dev/implementors/json_reference/
-- GitHub Actions events that trigger workflows: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+- GitHub Copilot CLI のドキュメント: https://docs.github.com/copilot/concepts/agents/about-copilot-cli
+- GitHub Copilot CLI のヘルプ トピック: `/agent`、`/model`、`/tasks`、`/fleet`、`/terminal-setup`、`/init`、`/skills`、`/mcp`
+- マルチエージェントのソース gist: https://gist.github.com/burkeholland/0e68481f96e94bbb98134fa6efd00436#file-three-agent-md
+- GitHub Codespaces dev container: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/introduction-to-dev-containers
+- Dev Container JSON リファレンス: https://containers.dev/implementors/json_reference/
+- ワークフローをトリガーする GitHub Actions イベント: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
 
-## Bootstrap notes
+## ブートストラップ メモ
 
-- Keep `.github/agents/` prebuilt so learners use agents rather than authoring them.
-- Do not commit learner output files that match Step 1-4 path filters.
-- `postCreate.sh` should create only the Step 1 starter file, `docs/agent-team.md`.
-- Later steps should create their output files as the learner reaches them.
+- `.github/agents/` を組み込み済みにして、受講者がエージェントを作成せずに利用できるようにします。
+- Step 1～4 のパスフィルターに一致する受講者の成果物ファイルをコミットしないでください。
+- `postCreate.sh` は、Step 1 のスターター ファイル `docs/agent-team.md` のみを作成してください。
+- 後続のステップでは、受講者が各ステップに到達したときに成果物ファイルを作成してください。

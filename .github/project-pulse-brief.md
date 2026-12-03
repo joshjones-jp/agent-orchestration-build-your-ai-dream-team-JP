@@ -1,28 +1,28 @@
-# Project Pulse dashboard brief
+# Project Pulse ダッシュボード概要
 
-Mona's team needs a lightweight Project Pulse dashboard for contributors.
+Mona のチームには、コントリビューター向けの軽量な Project Pulse ダッシュボードが必要です。
 
-The dashboard should help the team quickly understand:
+ダッシュボードでは、チームが次の情報をすぐに把握できる必要があります。
 
-- which projects are active
-- who owns each project
-- each project's current status
-- recent activity
-- priority or risk level
-- a short contributor-friendly summary
-- a polished visual layout with project cards, status badges, and readable spacing
+- どのプロジェクトが進行中か
+- 各プロジェクトの担当者
+- 各プロジェクトの現在のステータス
+- 最近のアクティビティ
+- 優先度またはリスク レベル
+- コントリビューター向けの簡潔な概要
+- プロジェクト カード、ステータス バッジ、読みやすい余白を備えた洗練されたビジュアル レイアウト
 
-The final dashboard should be a small static app with:
+最終的なダッシュボードは、次のファイルで構成される小規模な静的アプリとします。
 
 - `app/index.html`
 - `app/styles.css`
 - `app/project-data.json`
 
-The implementation should also create `.vscode/launch.json` so the dashboard can run from the VS Code **Run Project Pulse Dashboard** launch configuration.
+また、ダッシュボードを VS Code の **Run Project Pulse Dashboard** 起動構成から実行できるよう、実装時に `.vscode/launch.json` を作成します。
 
-When the dashboard opens, it should display the Project Pulse UI from `app/index.html`, not a server directory listing. The launch configuration should serve from the `app/` directory and open `index.html`.
+ダッシュボードを開いたときは、サーバーのディレクトリ一覧ではなく、`app/index.html` の Project Pulse UI を表示します。起動構成は `app/` ディレクトリを配信元として指定し、`index.html` を開くようにします。
 
-Use a top-level `projects` array in `app/project-data.json`. Each project should include:
+`app/project-data.json` のトップレベルには `projects` 配列を使用します。各プロジェクトには次の項目を含めます。
 
 - `name`
 - `owner`
@@ -30,11 +30,11 @@ Use a top-level `projects` array in `app/project-data.json`. Each project should
 - `recentActivity`
 - `priority`
 
-Use the custom agents in `.github/agents/`:
+`.github/agents/` のカスタム エージェントは次の役割を担います。
 
-- The Orchestrator coordinates the work.
-- The Planner creates the implementation plan and identifies phases, dependencies, and file ownership.
-- The Designer guides layout, information hierarchy, accessibility, and visual design.
-- The Coder implements the static dashboard files.
+- Orchestrator: 作業全体を調整します。
+- Planner: 実装計画を作成し、フェーズ、依存関係、ファイルの担当を特定します。
+- Designer: レイアウト、情報階層、アクセシビリティ、ビジュアル デザインを指示します。
+- Coder: 静的ダッシュボードのファイルを実装します。
 
-The learner should use GitHub Copilot CLI to practice the orchestration flow instead of doing all work as a single undifferentiated prompt.
+学習者は、すべての作業を 1つの統合されたプロンプトで実行するのではなく、GitHub Copilot CLI を使ってオーケストレーションの流れを実践します。

@@ -1,34 +1,34 @@
-## Step 2: Plan Project Pulse with the Orchestrator and Planner
+## Step 2: Orchestrator と Planner を使用して Project Pulse を計画する
 
-Great work meeting the agent team! :sparkles:
+エージェントチームとの初回作業、お疲れさまです！ :sparkles:
 
-Now you will ask the Orchestrator to involve the Planner and create an implementation plan for Mona's Project Pulse dashboard.
+次に、Orchestrator に Planner を参加させ、Mona の Project Pulse ダッシュボードの実装計画を作成してもらいます。
 
-### Why plan before building?
+### なぜ構築前に計画するのですか?
 
-Intermediate agent workflows work best when the Orchestrator asks for a plan before implementation. The Planner should identify the files to create, dependencies between tasks, which work can happen in parallel, and what validation should prove the dashboard is complete.
+中級レベルのエージェントワークフローでは、実装前に Orchestrator が計画を依頼すると効果的です。Planner は、作成するファイル、タスク間の依存関係、並行して実行できる作業、ダッシュボードの完成を確認する検証を特定する必要があります。
 
-For Project Pulse, the expected app files are:
+Project Pulse で想定される app ファイルは次のとおりです。
 
 - `app/index.html`
 - `app/styles.css`
 - `app/project-data.json`
 - `.vscode/launch.json`
 
-### :keyboard: Activity: Create the implementation plan
+### :keyboard: アクティビティ: 実装計画を作成する
 
-1. Return to your Codespace terminal.
+1. Codespace ターミナルに戻ります。
 
-2. Start Copilot CLI if it is not already running:
+2. Copilot CLI が起動していない場合は、次を実行します。
 
 > [!NOTE]
-> If you are not already in the Copilot CLI interactive mode, run this command.
+> Copilot CLI のインタラクティブモードをまだ使用していない場合は、このコマンドを実行します。
 
    ```bash
    copilot --allow-all --enable-all-github-mcp-tools
    ```
 
-3. In Copilot CLI, run `/agent`, select **Orchestrator**, then paste this prompt:
+3. Copilot CLI で run `/agent`, select **Orchestrator** を実行し、次のプロンプトを貼り付けます。
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
@@ -49,37 +49,37 @@ For Project Pulse, the expected app files are:
    > Include validation expectations.
    > ```
 
-4. Review `docs/project-pulse-plan.md`.
+4. `docs/project-pulse-plan.md` を確認します。
 
-5. Make sure the plan includes:
+5. 計画に次の項目が含まれていることを確認します。
 
-   - The Project Pulse goal.
-   - Implementation phases.
-   - File assignments for `app/index.html`, `app/styles.css`, `app/project-data.json`, and `.vscode/launch.json`.
-   - Designer and Coder responsibilities.
-   - Dependencies between the files.
-   - Parallel work decisions.
-   - Validation expectations.
+   - Project Pulse の目標。
+   - 実装フェーズ。
+   - `app/index.html`、`app/styles.css`、`app/project-data.json`、`.vscode/launch.json` のファイル割り当て。
+   - Designer と Coder の責任。
+   - ファイル間の依存関係。
+   - parallel work decisions。
+   - validation の基準。
 
-6. Ask Copilot CLI to stage, commit, and push your work. Copy and paste this prompt into the Copilot CLI interactive mode:
+6. Copilot CLI に作業のステージング、コミット、プッシュを依頼します。Copy and paste this prompt into the Copilot CLI interactive mode:
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
    > ```prompt
-   > Stage docs/project-pulse-plan.md.
+   > docs/project-pulse-plan.md をステージしてください。
    >
-   > Commit it with the message "Plan the Project Pulse dashboard".
+   > メッセージ「Plan the Project Pulse dashboard」でコミットしてください。
    >
-   > Push the commit.
+   > コミットをプッシュしてください。
    > ```
 
-7. Mona will check your work and post the next lesson.
+7. Mona が作業を確認し、次のレッスンを投稿します。
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>問題が発生していますか? 🤷</summary><br/>
 
-- Make sure you created `docs/project-pulse-plan.md`.
-- Include `Project Pulse`, `Designer`, `Coder`, the three app files, `.vscode/launch.json`, `parallel`, and `validation`.
-- Make sure you pushed your commit.
+- `docs/project-pulse-plan.md` を作成したことを確認してください。
+- `Project Pulse`、`Designer`、`Coder`、3 つの app ファイル、`.vscode/launch.json`、`parallel`、`validation` を含めてください。
+- コミットをプッシュしたことを確認してください。
 
 </details>

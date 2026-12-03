@@ -1,58 +1,58 @@
-# Agent Orchestration: Build Your AI Dream Team
+# エージェント オーケストレーション: AI ドリーム チームを作成する
 
-_Use custom agents in GitHub Copilot CLI to plan, design, build, and validate a small dashboard._
+_GitHub Copilot CLI のカスタム エージェントを使用して、小規模なダッシュボードを計画、デザイン、作成、検証します。_
 
-## Welcome
+## ようこそ
 
-GitHub Copilot CLI brings an agentic coding assistant directly into your terminal. In this exercise, you will use prebuilt custom agents in a Codespace to orchestrate planning, design, coding, and validation for Mona's Project Pulse dashboard.
+GitHub Copilot CLI は、エージェント型コーディング アシスタントをターミナルに直接取り込みます。この演習では、Codespaces のあらかじめ用意されたカスタム エージェントを使って、Mona の Project Pulse ダッシュボードの計画、デザイン、コーディング、検証を調整します。
 
-- **Who is this for**: Developers who have basic GitHub and GitHub Copilot familiarity and want to learn how to coordinate specialist agents from the terminal.
-- **What you'll learn**: How to use GitHub Copilot CLI in Codespaces to inspect custom agents, ask an Orchestrator to involve specialist agents, plan implementation phases, build a small dashboard, and validate the final result.
-- **What you'll build**: A runnable Project Pulse dashboard with `app/index.html`, `app/styles.css`, `app/project-data.json`, and `.vscode/launch.json`, plus planning and handoff notes in `docs/`.
-- **Prerequisites**:
-  - A GitHub account with access to GitHub Copilot.
-  - Access to GitHub Codespaces.
-  - Basic familiarity with repositories, commits, and Markdown.
-  - Comfort working in an integrated terminal.
+- **対象者**: GitHub と GitHub Copilot の基本的な使い方に慣れており、ターミナルから専門エージェントを調整する方法を学びたい開発者。
+- **学習内容**: Codespaces で GitHub Copilot CLI を使用し、カスタム エージェントを確認し、Orchestrator に専門エージェントの協力を依頼し、実装フェーズを計画し、小規模なダッシュボードを作成し、最終結果を検証する方法。
+- **作成物**: `app/index.html`、`app/styles.css`、`app/project-data.json`、`.vscode/launch.json` を含む実行可能な Project Pulse ダッシュボードに加え、`docs/` に計画メモと引き継ぎメモ。
+- **前提条件**:
+  - GitHub Copilot を利用できる GitHub アカウント。
+  - GitHub Codespaces を利用できる環境。
+  - リポジトリ、コミット、Markdown の基本的な知識。
+  - 統合ターミナルで作業できること。
 
-- **How long**: This exercise takes less than one hour to complete.
+- **所要時間**: この演習の所要時間は 1 時間未満です。
 
-In this exercise, you will:
+この演習では、次の作業を行います。
 
-1. Start a Codespace that puts GitHub Copilot CLI front and center.
-1. Inspect the Orchestrator, Planner, Coder, and Designer files under `.github/agents/`.
-1. Use the Orchestrator and Planner to create a Project Pulse implementation plan.
-1. Use the Orchestrator to delegate dashboard design and coding work.
-1. Build the dashboard files, create a VS Code launch configuration, run the dashboard, and validate the result.
-1. Summarize the final coordinated handoff.
+1. GitHub Copilot CLI を主要な操作環境として使用する Codespace を開始します。
+1. `.github/agents/` 配下の Orchestrator、Planner、Coder、Designer の各ファイルを確認します。
+1. Orchestrator と Planner を使って Project Pulse の実装計画を作成します。
+1. Orchestrator を使ってダッシュボードのデザインとコーディング作業を委任します。
+1. ダッシュボードのファイルと VS Code の起動構成を作成し、ダッシュボードを実行して結果を検証します。
+1. 最終的な連携内容をまとめます。
 
-## For further reading
+## 関連情報
 
-- Explore [GitHub Copilot Fusion](https://docs.github.com/en/copilot/concepts/models/copilot-fusion) for model selection and orchestration.
+- モデルの選択とオーケストレーションについては、[GitHub Copilot Fusion](https://docs.github.com/ja/copilot/concepts/models/copilot-fusion) を参照してください。
 
-### How to start this exercise
+### 演習の開始方法
 
-Simply copy the exercise to your account, then give your favorite Octocat (Mona) **about 20 seconds** to prepare the first lesson, then **refresh the page**.
+演習を自分のアカウントにコピーし、お気に入りの Octocat (Mona) が最初のレッスンを準備するまで **約 20 秒**待ってから、**ページを更新**してください。
 
 [![](https://img.shields.io/badge/Copy%20Exercise-%E2%86%92-1f883d?style=for-the-badge&logo=github&labelColor=197935)](https://github.com/new?template_owner=skills&template_name=agent-orchestration-build-your-ai-dream-team&owner=%40me&name=skills-agent-orchestration-build-your-ai-dream-team&description=Exercise:+Agent+Orchestration:+Build+Your+AI+Dream+Team&visibility=public)
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>問題が発生した場合 🤷</summary><br/>
 
-When copying the exercise, we recommend the following settings:
+演習をコピーする場合は、次の設定を推奨します。
 
-- For owner, choose your personal account or an organization to host the repository.
+- **オーナー**には、リポジトリをホストする個人アカウントまたは組織を選択します。
 
-- We recommend creating a public repository, since private repositories will use Actions minutes.
+- 非公開リポジトリでは Actions の実行時間を消費するため、公開リポジトリを作成することを推奨します。
 
-If the exercise isn't ready in 20 seconds, please check the [Actions](../../actions) tab.
+演習の準備が 20 秒経っても完了しない場合は、[Actions](../../actions) タブを確認してください。
 
-- Check to see if a job is running. Sometimes it simply takes a bit longer.
+- ジョブが実行中かどうかを確認してください。処理に通常より時間がかかる場合があります。
 
-- If the page shows a failed job, please submit an issue. Nice, you found a bug! 🐛
+- ページに失敗したジョブが表示された場合は、Issue を送信してください。バグを見つけましたね！ 🐛
 
 </details>
 
 ---
 
-&copy; 2026 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
+&copy; 2026 GitHub &bull; [行動規範](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT ライセンス](https://gh.io/mit)

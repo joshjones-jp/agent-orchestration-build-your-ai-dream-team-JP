@@ -3,17 +3,17 @@ set -euo pipefail
 
 cat <<'MESSAGE'
 
-Welcome back to Agent Orchestration: Build Your AI Dream Team.
+エージェント オーケストレーション: AI ドリーム チームを作成するへようこそ。
 
-Your Codespace is ready. This terminal opens in the editor area so the
-GitHub Copilot CLI stays front and center.
+Codespace の準備ができました。このターミナルはエディター領域に開くため、
+GitHub Copilot CLI をすぐに操作できます。
 
-Starting the CLI with broad exercise permissions:
+演習で必要な広い権限を使用して CLI を起動します。
 
   copilot --allow-all --enable-all-github-mcp-tools
 
-If prompted, use /login inside Copilot CLI. Then follow Mona's current
-step instructions in the exercise issue.
+確認メッセージが表示されたら、Copilot CLI 内で /login を実行してください。
+続いて、演習 Issue に表示される Mona の現在の手順に従ってください。
 
 MESSAGE
 

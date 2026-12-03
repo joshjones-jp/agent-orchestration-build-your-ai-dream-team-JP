@@ -1,32 +1,32 @@
-## Step 4: Validate and hand off the dashboard
+## Step 4: ダッシュボードを検証して引き継ぐ
 
-You built Project Pulse. Now finish the orchestration loop. :rocket:
+Project Pulse を構築できました。続いて、連携の流れを完了しましょう。 :rocket:
 
-### What should the Orchestrator report?
+### Orchestrator はどのような内容を報告する必要がありますか?
 
-The Orchestrator is responsible for more than dispatching work. It should explain:
+Orchestrator の役割は、作業を割り当てるだけではありません。次の内容を説明する必要があります。
 
-- Which agents participated.
-- How the plan was used.
-- What Designer contributed.
-- What Coder implemented.
-- What validation was completed.
-- What the final result is.
+- どのエージェントが参加したか。
+- 計画をどのように使用したか。
+- Designer が何を担当したか。
+- Coder が何を実装したか。
+- どの検証を完了したか。
+- 最終的な成果物。
 
-### :keyboard: Activity: Validate and summarize
+### :keyboard: アクティビティ: 検証して要約する
 
-1. Return to your Codespace terminal.
+1. Codespace ターミナルに戻ります。
 
-2. Start Copilot CLI if needed:
+2. 必要に応じて Copilot CLI を起動します。
 
 > [!NOTE]
-> If you are not already in the Copilot CLI interactive mode, run this command.
+> Copilot CLI のインタラクティブモードをまだ使用していない場合は、このコマンドを実行します。
 
    ```bash
    copilot --allow-all --enable-all-github-mcp-tools
    ```
 
-3. In Copilot CLI, run `/agent`, select **Orchestrator**, then paste this prompt:
+3. Copilot CLI で run `/agent`, select **Orchestrator** を実行し、次のプロンプトを貼り付けます。
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
@@ -52,20 +52,20 @@ The Orchestrator is responsible for more than dispatching work. It should explai
    > Include a section heading that contains the lowercase word "handoff".
    > ```
 
-4. Review `docs/final-handoff.md`.
+4. `docs/final-handoff.md` を確認します。
 
-5. Make sure the handoff includes:
+5. 引き継ぎ情報に次の項目が含まれていることを確認します。
 
-   - Orchestrator, Planner, Designer, and Coder.
-   - The final Project Pulse result.
-   - The app files that were created.
-   - The launch file `.vscode/launch.json`.
-   - The launch configuration **Run Project Pulse Dashboard**.
-   - A section heading that contains the lowercase word `validation`.
-   - A section heading that contains the lowercase word `handoff`.
-   - Any next steps or limitations.
+   - Orchestrator、Planner、Designer、Coder。
+   - Project Pulse の最終結果。
+   - 作成された app ファイル。
+   - 起動ファイル `.vscode/launch.json`。
+   - 起動構成 **Run Project Pulse Dashboard**。
+   - 小文字の `validation` を含むセクション見出し。
+   - 小文字の `handoff` を含むセクション見出し。
+   - 次の手順または制限事項。
 
-6. Ask Copilot CLI to stage, commit, and push your work. Copy and paste this prompt into the Copilot CLI interactive mode:
+6. Copilot CLI に作業のステージング、コミット、プッシュを依頼します。Copy and paste this prompt into the Copilot CLI interactive mode:
 
    > ![Static Badge](https://img.shields.io/badge/-Prompt-text?style=social&logo=github%20copilot)
    >
@@ -77,14 +77,14 @@ The Orchestrator is responsible for more than dispatching work. It should explai
    > Push the commit.
    > ```
 
-7. Mona will check your work and complete the exercise.
+7. Mona が作業を確認し、演習を完了します。
 
 <details>
-<summary>Having trouble? 🤷</summary><br/>
+<summary>問題が発生していますか? 🤷</summary><br/>
 
-- Make sure you created `docs/final-handoff.md`.
-- Include all four agent names.
-- Include `Project Pulse`, `validation`, the app file names, and `.vscode/launch.json`.
-- Make sure you pushed your commit.
+- `docs/final-handoff.md` を作成したことを確認してください。
+- 4 つのエージェント名をすべて含めてください。
+- `Project Pulse`、`validation`、app ファイル名、`.vscode/launch.json` を含めてください。
+- コミットをプッシュしたことを確認してください。
 
 </details>

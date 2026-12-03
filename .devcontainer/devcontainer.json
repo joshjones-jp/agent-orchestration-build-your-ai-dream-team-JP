@@ -1,5 +1,5 @@
 {
-  "name": "Agent Orchestration: Build Your AI Dream Team",
+  "name": "エージェント オーケストレーション: AI ドリーム チームを作成する",
   "image": "mcr.microsoft.com/devcontainers/universal:2",
   "waitFor": "postCreateCommand",
   "postCreateCommand": "bash .devcontainer/postCreate.sh",
